@@ -1,0 +1,33 @@
+{
+  "name": "@mattduggan/base-ui-lab",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.4.0",
+    "@json-render/core": "0.17.0",
+    "@json-render/react": "0.17.0",
+    "@mattduggan/base-ui-components": "workspace:*",
+    "@mattduggan/base-ui-theme": "workspace:*",
+    "@mui/material": "9.0.0",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.2.2",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.1",
+    "tailwindcss": "4.2.2",
+    "typescript": "6.0.2",
+    "vite": "8.0.8"
+  }
+}
+

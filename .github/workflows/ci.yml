@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Fast check: runs on every push and PR
+  fast:
+    name: Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build
+        run: pnpm build
+
+  # Full check: runs only on PRs targeting main
+  full:
+    name: Test & Accessibility
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    needs: fast
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Unit tests (Vitest)
+        run: pnpm test --if-present
+        # --if-present: no-ops until tests are wired up in Sprint 2+
+
+      - name: Install Playwright browsers
+        run: pnpm dlx playwright install --with-deps chromium
+        working-directory: apps/showcase
+        # no-ops until apps/showcase exists (Sprint S1+)
+        continue-on-error: true
+
+      - name: E2E tests (Playwright)
+        run: pnpm --filter=showcase exec playwright test
+        continue-on-error: true
+        # continue-on-error until showcase app is scaffolded in Sprint S1
