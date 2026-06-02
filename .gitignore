@@ -3,4 +3,7 @@ dist
 .turbo
 .DS_Store
 coverage
+.env
+.env.local
+.env*.local
 
