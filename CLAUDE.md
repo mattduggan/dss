@@ -40,12 +40,15 @@ Configured in each package's `package.json` (`imports` field) and `tsconfig.json
 
 ### Next.js Rules (read `node_modules/next/dist/docs/` before any API usage)
 
+**`cacheComponents: true` is enabled** — this activates the Next.js 16 PPR model. The old `export const dynamic` route-segment config is NOT used.
+
 - Route segments default to RSC (React Server Components). Add `"use client"` only for browser APIs or interactivity.
-- Rendering mode per route:
-  - Static (SSG): `export const dynamic = "force-static"` or default (no directive needed)
-  - Dynamic (SSR): `export const dynamic = "force-dynamic"`
-  - Client (CSR): `"use client"` at the top of the file
+- Rendering mode per component (not per route — PPR is component-granular):
+  - **Cached** (prerendered): `'use cache'` directive on the async component or page
+  - **Streaming** (per-request): `<Suspense>` wrapper around async component with no `use cache`
+  - **Client** (hydrated): `"use client"` directive at top of file
 - `next/dynamic` is used for **import isolation** (lazy-loading library-demo imports so they land in separate chunks for clean delta measurement) — NOT for changing rendering modes.
+- Do NOT use `export const dynamic = "force-static" | "force-dynamic"` — removed when `cacheComponents: true`.
 
 ### Turbopack vs. Webpack
 
