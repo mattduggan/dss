@@ -38,376 +38,367 @@
   },
   "tokens": {
     "colors": {
-      "$description": "Named color tokens — the raw material, no semantic meaning yet. Values may be explicit hex, absolute oklch(), or relative oklch() referencing another colors token via oklch(from {colors.x} L c h). Components never import from colors directly — they use palette tokens.",
+      "$description": "Named color tokens — the raw material, no semantic meaning. Each family has one authoritative seed at tone 40 (explicit hex). All other tones are derived from the seed via CSS relative color syntax: oklch(from {colors.family-40} tone÷100 c h). Change a seed → every tone in that family updates automatically. OKLCH is an approximation of M3's HCT tonal model; values are visually close but not bit-exact. Components never reference colors directly — they use palette tokens.",
       "primary-0": {
-        "$value": "#000000",
+        "$value": "oklch(from {colors.primary-40} 0.00 c h)",
         "$type": "color"
       },
       "primary-10": {
-        "$value": "#21005D",
+        "$value": "oklch(from {colors.primary-40} 0.10 c h)",
         "$type": "color"
       },
       "primary-20": {
-        "$value": "#381E72",
+        "$value": "oklch(from {colors.primary-40} 0.20 c h)",
         "$type": "color"
       },
       "primary-30": {
-        "$value": "#4F378B",
+        "$value": "oklch(from {colors.primary-40} 0.30 c h)",
         "$type": "color"
       },
       "primary-40": {
         "$value": "#6750A4",
         "$type": "color",
-        "$description": "Primary seed — tone 40 is the base. Other tones can be derived: oklch(from {colors.primary-40} L c h) where L ≈ tone÷100."
+        "$description": "Seed — the authoritative hex value for the primary hue family. All other tones derive from this: oklch(from {colors.primary-40} tone÷100 c h)."
       },
       "primary-50": {
-        "$value": "#7965AF",
+        "$value": "oklch(from {colors.primary-40} 0.50 c h)",
         "$type": "color"
       },
       "primary-60": {
-        "$value": "#9A82DB",
+        "$value": "oklch(from {colors.primary-40} 0.60 c h)",
         "$type": "color"
       },
       "primary-70": {
-        "$value": "#B69DF8",
+        "$value": "oklch(from {colors.primary-40} 0.70 c h)",
         "$type": "color"
       },
       "primary-80": {
-        "$value": "#D0BCFF",
+        "$value": "oklch(from {colors.primary-40} 0.80 c h)",
         "$type": "color"
       },
       "primary-90": {
-        "$value": "#EADDFF",
+        "$value": "oklch(from {colors.primary-40} 0.90 c h)",
         "$type": "color"
       },
       "primary-95": {
-        "$value": "#F6EDFF",
+        "$value": "oklch(from {colors.primary-40} 0.95 c h)",
         "$type": "color"
       },
       "primary-99": {
-        "$value": "#FFFBFF",
+        "$value": "oklch(from {colors.primary-40} 0.99 c h)",
         "$type": "color"
       },
       "primary-100": {
-        "$value": "#FFFFFF",
+        "$value": "oklch(from {colors.primary-40} 1.00 c h)",
         "$type": "color"
       },
       "secondary-0": {
-        "$value": "#000000",
+        "$value": "oklch(from {colors.secondary-40} 0.00 c h)",
         "$type": "color"
       },
       "secondary-10": {
-        "$value": "#1D192B",
+        "$value": "oklch(from {colors.secondary-40} 0.10 c h)",
         "$type": "color"
       },
       "secondary-20": {
-        "$value": "#332D41",
+        "$value": "oklch(from {colors.secondary-40} 0.20 c h)",
         "$type": "color"
       },
       "secondary-30": {
-        "$value": "#4A4458",
+        "$value": "oklch(from {colors.secondary-40} 0.30 c h)",
         "$type": "color"
       },
       "secondary-40": {
         "$value": "#625B71",
         "$type": "color",
-        "$description": "Secondary seed — tone 40 is the base. Other tones can be derived: oklch(from {colors.secondary-40} L c h) where L ≈ tone÷100."
+        "$description": "Seed — the authoritative hex value for the secondary hue family. All other tones derive from this: oklch(from {colors.secondary-40} tone÷100 c h)."
       },
       "secondary-50": {
-        "$value": "#7A7289",
+        "$value": "oklch(from {colors.secondary-40} 0.50 c h)",
         "$type": "color"
       },
       "secondary-60": {
-        "$value": "#958DA5",
+        "$value": "oklch(from {colors.secondary-40} 0.60 c h)",
         "$type": "color"
       },
       "secondary-70": {
-        "$value": "#B0A7C0",
+        "$value": "oklch(from {colors.secondary-40} 0.70 c h)",
         "$type": "color"
       },
       "secondary-80": {
-        "$value": "#CCC2DC",
+        "$value": "oklch(from {colors.secondary-40} 0.80 c h)",
         "$type": "color"
       },
       "secondary-90": {
-        "$value": "#E8DEF8",
+        "$value": "oklch(from {colors.secondary-40} 0.90 c h)",
         "$type": "color"
       },
       "secondary-95": {
-        "$value": "#F6EDFF",
+        "$value": "oklch(from {colors.secondary-40} 0.95 c h)",
         "$type": "color"
       },
       "secondary-99": {
-        "$value": "#FFFBFF",
+        "$value": "oklch(from {colors.secondary-40} 0.99 c h)",
         "$type": "color"
       },
       "secondary-100": {
-        "$value": "#FFFFFF",
+        "$value": "oklch(from {colors.secondary-40} 1.00 c h)",
         "$type": "color"
       },
       "tertiary-0": {
-        "$value": "#000000",
+        "$value": "oklch(from {colors.tertiary-40} 0.00 c h)",
         "$type": "color"
       },
       "tertiary-10": {
-        "$value": "#31111D",
+        "$value": "oklch(from {colors.tertiary-40} 0.10 c h)",
         "$type": "color"
       },
       "tertiary-20": {
-        "$value": "#492532",
+        "$value": "oklch(from {colors.tertiary-40} 0.20 c h)",
         "$type": "color"
       },
       "tertiary-30": {
-        "$value": "#633B48",
+        "$value": "oklch(from {colors.tertiary-40} 0.30 c h)",
         "$type": "color"
       },
       "tertiary-40": {
         "$value": "#7D5260",
         "$type": "color",
-        "$description": "Tertiary seed — tone 40 is the base. Other tones can be derived: oklch(from {colors.tertiary-40} L c h) where L ≈ tone÷100."
+        "$description": "Seed — the authoritative hex value for the tertiary hue family. All other tones derive from this: oklch(from {colors.tertiary-40} tone÷100 c h)."
       },
       "tertiary-50": {
-        "$value": "#986977",
+        "$value": "oklch(from {colors.tertiary-40} 0.50 c h)",
         "$type": "color"
       },
       "tertiary-60": {
-        "$value": "#B58392",
+        "$value": "oklch(from {colors.tertiary-40} 0.60 c h)",
         "$type": "color"
       },
       "tertiary-70": {
-        "$value": "#D29DAC",
+        "$value": "oklch(from {colors.tertiary-40} 0.70 c h)",
         "$type": "color"
       },
       "tertiary-80": {
-        "$value": "#EFB8C8",
+        "$value": "oklch(from {colors.tertiary-40} 0.80 c h)",
         "$type": "color"
       },
       "tertiary-90": {
-        "$value": "#FFD8E4",
+        "$value": "oklch(from {colors.tertiary-40} 0.90 c h)",
         "$type": "color"
       },
       "tertiary-95": {
-        "$value": "#FFECF1",
+        "$value": "oklch(from {colors.tertiary-40} 0.95 c h)",
         "$type": "color"
       },
       "tertiary-99": {
-        "$value": "#FFFBFF",
+        "$value": "oklch(from {colors.tertiary-40} 0.99 c h)",
         "$type": "color"
       },
       "tertiary-100": {
-        "$value": "#FFFFFF",
+        "$value": "oklch(from {colors.tertiary-40} 1.00 c h)",
         "$type": "color"
       },
       "error-0": {
-        "$value": "#000000",
+        "$value": "oklch(from {colors.error-40} 0.00 c h)",
         "$type": "color"
       },
       "error-10": {
-        "$value": "#410002",
+        "$value": "oklch(from {colors.error-40} 0.10 c h)",
         "$type": "color"
       },
       "error-20": {
-        "$value": "#690005",
+        "$value": "oklch(from {colors.error-40} 0.20 c h)",
         "$type": "color"
       },
       "error-30": {
-        "$value": "#93000A",
+        "$value": "oklch(from {colors.error-40} 0.30 c h)",
         "$type": "color"
       },
       "error-40": {
         "$value": "#BA1A1A",
         "$type": "color",
-        "$description": "Error seed — tone 40 is the base. Other tones can be derived: oklch(from {colors.error-40} L c h) where L ≈ tone÷100."
+        "$description": "Seed — the authoritative hex value for the error hue family. All other tones derive from this: oklch(from {colors.error-40} tone÷100 c h)."
       },
       "error-50": {
-        "$value": "#DE3730",
+        "$value": "oklch(from {colors.error-40} 0.50 c h)",
         "$type": "color"
       },
       "error-60": {
-        "$value": "#FF5449",
+        "$value": "oklch(from {colors.error-40} 0.60 c h)",
         "$type": "color"
       },
       "error-70": {
-        "$value": "#FF897D",
+        "$value": "oklch(from {colors.error-40} 0.70 c h)",
         "$type": "color"
       },
       "error-80": {
-        "$value": "#FFB4AB",
+        "$value": "oklch(from {colors.error-40} 0.80 c h)",
         "$type": "color"
       },
       "error-90": {
-        "$value": "#FFDAD6",
+        "$value": "oklch(from {colors.error-40} 0.90 c h)",
         "$type": "color"
       },
       "error-95": {
-        "$value": "#FFEDEA",
+        "$value": "oklch(from {colors.error-40} 0.95 c h)",
         "$type": "color"
       },
       "error-99": {
-        "$value": "#FFFBFF",
+        "$value": "oklch(from {colors.error-40} 0.99 c h)",
         "$type": "color"
       },
       "error-100": {
-        "$value": "#FFFFFF",
+        "$value": "oklch(from {colors.error-40} 1.00 c h)",
         "$type": "color"
       },
       "neutral-0": {
-        "$value": "#000000",
+        "$value": "oklch(from {colors.neutral-40} 0.00 c h)",
         "$type": "color"
       },
       "neutral-4": {
-        "$value": "oklch(from {colors.neutral-40} 0.10 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈4/100) derived from {colors.neutral-40}. HCT-exact value: #0F0D13"
+        "$value": "oklch(from {colors.neutral-40} 0.04 c h)",
+        "$type": "color"
       },
       "neutral-6": {
-        "$value": "oklch(from {colors.neutral-40} 0.14 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈6/100) derived from {colors.neutral-40}. HCT-exact value: #141218"
+        "$value": "oklch(from {colors.neutral-40} 0.06 c h)",
+        "$type": "color"
       },
       "neutral-10": {
-        "$value": "#1C1B1F",
+        "$value": "oklch(from {colors.neutral-40} 0.10 c h)",
         "$type": "color"
       },
       "neutral-12": {
-        "$value": "oklch(from {colors.neutral-40} 0.22 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈12/100) derived from {colors.neutral-40}. HCT-exact value: #201F23"
+        "$value": "oklch(from {colors.neutral-40} 0.12 c h)",
+        "$type": "color"
       },
       "neutral-17": {
-        "$value": "oklch(from {colors.neutral-40} 0.28 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈17/100) derived from {colors.neutral-40}. HCT-exact value: #2B2930"
+        "$value": "oklch(from {colors.neutral-40} 0.17 c h)",
+        "$type": "color"
       },
       "neutral-20": {
-        "$value": "#313033",
+        "$value": "oklch(from {colors.neutral-40} 0.20 c h)",
         "$type": "color"
       },
       "neutral-22": {
-        "$value": "oklch(from {colors.neutral-40} 0.34 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈22/100) derived from {colors.neutral-40}. HCT-exact value: #36343B"
+        "$value": "oklch(from {colors.neutral-40} 0.22 c h)",
+        "$type": "color"
       },
       "neutral-24": {
-        "$value": "oklch(from {colors.neutral-40} 0.37 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈24/100) derived from {colors.neutral-40}. HCT-exact value: #3B383E"
+        "$value": "oklch(from {colors.neutral-40} 0.24 c h)",
+        "$type": "color"
       },
       "neutral-30": {
-        "$value": "#484649",
+        "$value": "oklch(from {colors.neutral-40} 0.30 c h)",
         "$type": "color"
       },
       "neutral-40": {
         "$value": "#605D62",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Seed — the authoritative hex value for the neutral hue family. All other tones derive from this: oklch(from {colors.neutral-40} tone÷100 c h)."
       },
       "neutral-50": {
-        "$value": "#787579",
+        "$value": "oklch(from {colors.neutral-40} 0.50 c h)",
         "$type": "color"
       },
       "neutral-60": {
-        "$value": "#939094",
+        "$value": "oklch(from {colors.neutral-40} 0.60 c h)",
         "$type": "color"
       },
       "neutral-70": {
-        "$value": "#AEAAAE",
+        "$value": "oklch(from {colors.neutral-40} 0.70 c h)",
         "$type": "color"
       },
       "neutral-80": {
-        "$value": "#C9C5CA",
+        "$value": "oklch(from {colors.neutral-40} 0.80 c h)",
         "$type": "color"
       },
       "neutral-87": {
         "$value": "oklch(from {colors.neutral-40} 0.87 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈87/100) derived from {colors.neutral-40}. HCT-exact value: #DED8E1"
+        "$type": "color"
       },
       "neutral-90": {
-        "$value": "#E6E1E5",
+        "$value": "oklch(from {colors.neutral-40} 0.90 c h)",
         "$type": "color"
       },
       "neutral-92": {
         "$value": "oklch(from {colors.neutral-40} 0.92 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈92/100) derived from {colors.neutral-40}. HCT-exact value: #ECE6F0"
+        "$type": "color"
       },
       "neutral-94": {
         "$value": "oklch(from {colors.neutral-40} 0.94 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈94/100) derived from {colors.neutral-40}. HCT-exact value: #F3EDF7"
+        "$type": "color"
       },
       "neutral-95": {
-        "$value": "#F4EFF4",
+        "$value": "oklch(from {colors.neutral-40} 0.95 c h)",
         "$type": "color"
       },
       "neutral-96": {
         "$value": "oklch(from {colors.neutral-40} 0.96 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈96/100) derived from {colors.neutral-40}. HCT-exact value: #F7F2FA"
+        "$type": "color"
       },
       "neutral-98": {
         "$value": "oklch(from {colors.neutral-40} 0.98 c h)",
-        "$type": "color",
-        "$description": "Non-standard M3 surface-container tone. OKLCH approximation (L≈98/100) derived from {colors.neutral-40}. HCT-exact value: #FEF7FF"
+        "$type": "color"
       },
       "neutral-99": {
-        "$value": "#FFFBFF",
+        "$value": "oklch(from {colors.neutral-40} 0.99 c h)",
         "$type": "color"
       },
       "neutral-100": {
-        "$value": "#FFFFFF",
+        "$value": "oklch(from {colors.neutral-40} 1.00 c h)",
         "$type": "color"
       },
       "neutral-variant-0": {
-        "$value": "#000000",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.00 c h)",
         "$type": "color"
       },
       "neutral-variant-10": {
-        "$value": "#1D1A22",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.10 c h)",
         "$type": "color"
       },
       "neutral-variant-20": {
-        "$value": "#322F37",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.20 c h)",
         "$type": "color"
       },
       "neutral-variant-30": {
-        "$value": "#49454F",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.30 c h)",
         "$type": "color"
       },
       "neutral-variant-40": {
         "$value": "#605D66",
-        "$type": "color"
+        "$type": "color",
+        "$description": "Seed — the authoritative hex value for the neutral-variant hue family. All other tones derive from this: oklch(from {colors.neutral-variant-40} tone÷100 c h)."
       },
       "neutral-variant-50": {
-        "$value": "#79747E",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.50 c h)",
         "$type": "color"
       },
       "neutral-variant-60": {
-        "$value": "#938F99",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.60 c h)",
         "$type": "color"
       },
       "neutral-variant-70": {
-        "$value": "#AEA9B4",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.70 c h)",
         "$type": "color"
       },
       "neutral-variant-80": {
-        "$value": "#CAC4D0",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.80 c h)",
         "$type": "color"
       },
       "neutral-variant-90": {
-        "$value": "#E7E0EC",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.90 c h)",
         "$type": "color"
       },
       "neutral-variant-95": {
-        "$value": "#F5EEFA",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.95 c h)",
         "$type": "color"
       },
       "neutral-variant-99": {
-        "$value": "#FFFBFF",
+        "$value": "oklch(from {colors.neutral-variant-40} 0.99 c h)",
         "$type": "color"
       },
       "neutral-variant-100": {
-        "$value": "#FFFFFF",
+        "$value": "oklch(from {colors.neutral-variant-40} 1.00 c h)",
         "$type": "color"
       }
     },
