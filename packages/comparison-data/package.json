@@ -14,5 +14,9 @@
   "devDependencies": {
     "typescript": "6.0.2",
     "vitest": "4.1.8"
+  },
+  "dependencies": {
+    "style-dictionary": "5.4.3",
+    "tsx": "4.22.4"
   }
 }
