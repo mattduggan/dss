@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from "node:fs"
 import { join } from "node:path"
 import { DESIGN_SYSTEMS } from "@mattduggan/comparison-data"
 import { assertValidDss } from "@mattduggan/schema"
+import { DesignSystemGallery } from "#/components/design-system-gallery.tsx"
 
 const DSS_DIR = join(process.cwd(), "../../packages/comparison-data/src/design-systems")
 
@@ -118,6 +119,18 @@ export default async function DesignSystemPage({
           </a>
         )}
       </div>
+
+      {/* ── Component gallery ────────────────────────────────────────────── */}
+      {hasDss && (
+        <div className="mt-16">
+          <h2 className="mb-2 text-xl font-semibold text-gray-900">Component Gallery</h2>
+          <p className="mb-8 text-sm text-gray-500">
+            Base UI primitives styled with {ds.name} tokens. Every colour, radius, and
+            shadow is a live CSS custom property — no hard-coded values.
+          </p>
+          <DesignSystemGallery />
+        </div>
+      )}
     </div>
   )
 }
