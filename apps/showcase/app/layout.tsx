@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Nav } from "#/components/nav/nav.tsx"
+import { DssThemeStyle } from "#/components/dss-theme-style.tsx"
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -18,7 +19,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-gray-50 text-gray-900 antialiased">
+      <DssThemeStyle slug="material-3" />
+      <body className="min-h-screen bg-surface text-on-surface antialiased">
         <Nav />
         <main>{children}</main>
       </body>
