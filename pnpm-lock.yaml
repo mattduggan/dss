@@ -72,6 +72,9 @@ importers:
       '@mattduggan/comparison-data':
         specifier: workspace:*
         version: link:../../packages/comparison-data
+      '@mattduggan/schema':
+        specifier: workspace:*
+        version: link:../../packages/schema
       next:
         specifier: ^16.0.0
         version: 16.2.7(react-dom@19.2.5(react@19.2.5))(react@19.2.5)

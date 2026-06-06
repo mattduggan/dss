@@ -44,6 +44,19 @@ export {
   ComponentAdapter,
 } from "./schema.ts"
 
+// Generators
+export { generateDocs } from "./generators/docs.ts"
+export type {
+  DocsData,
+  DocsStats,
+  ComponentDoc,
+  RuleDoc,
+  PatternDoc,
+  AntiPatternDoc,
+  DecisionRuleDoc,
+  AgentContextDoc,
+} from "./generators/docs.ts"
+
 // Validate functions
 export {
   validateDss,
