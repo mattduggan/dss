@@ -103,6 +103,9 @@ importers:
 
   packages/comparison-data:
     dependencies:
+      '@mattduggan/schema':
+        specifier: workspace:*
+        version: link:../schema
       style-dictionary:
         specifier: 5.4.3
         version: 5.4.3(tslib@2.8.1)
@@ -110,6 +113,9 @@ importers:
         specifier: 4.22.4
         version: 4.22.4
     devDependencies:
+      '@types/node':
+        specifier: ^24.12.4
+        version: 24.12.4
       typescript:
         specifier: 6.0.2
         version: 6.0.2

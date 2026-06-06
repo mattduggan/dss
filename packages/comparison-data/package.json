@@ -9,13 +9,16 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "lint": "tsc -p tsconfig.json"
+    "lint": "tsc -p tsconfig.json",
+    "build:themes": "tsx src/build-themes.ts"
   },
   "devDependencies": {
+    "@types/node": "^24.12.4",
     "typescript": "6.0.2",
     "vitest": "4.1.8"
   },
   "dependencies": {
+    "@mattduggan/schema": "workspace:*",
     "style-dictionary": "5.4.3",
     "tsx": "4.22.4"
   }
