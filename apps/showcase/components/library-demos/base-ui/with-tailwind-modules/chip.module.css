@@ -1,0 +1,26 @@
+/* Modular Tailwind variant of ThemedChip — see button.module.css for the rationale. */
+@reference "../../../../app/globals.css";
+
+.base {
+  @apply inline-flex items-center gap-1.5 h-8 px-4 rounded-lg text-sm font-medium transition-colors cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1;
+}
+
+.assist {
+  @apply border border-outline text-on-surface bg-surface hover:bg-on-surface/8 active:bg-on-surface/12;
+}
+
+.filter {
+  @apply border border-outline text-on-surface-variant bg-surface hover:bg-on-surface/8;
+}
+
+.filterSelected {
+  @apply bg-secondary-container text-on-secondary-container hover:brightness-95;
+}
+
+.input {
+  @apply border border-outline text-on-surface-variant bg-surface hover:bg-on-surface/8;
+}
+
+.check {
+  @apply text-xs;
+}

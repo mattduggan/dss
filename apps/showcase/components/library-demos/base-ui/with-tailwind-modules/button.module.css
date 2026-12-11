@@ -1,0 +1,39 @@
+/*
+ * Modular Tailwind variant of ThemedButton.
+ *
+ * @reference pulls in the app's Tailwind theme + utility context (the @theme
+ * tokens in app/globals.css) WITHOUT re-emitting the base stylesheet, so @apply
+ * below resolves the same utilities the inline-utility variant uses. The compiled
+ * output is a scoped, per-component CSS Module — Next.js code-splits it into the
+ * route's CSS chunk, so it shows up as a non-zero "CSS Δ above baseline" (unlike
+ * the inline-utility variant, whose styles live in the shared global sheet).
+ *
+ * Trade-off this demonstrates: each rule set here duplicates its property list
+ * (semantic-modular), whereas inline utilities are atomic and deduped globally.
+ */
+
+@reference "../../../../app/globals.css";
+
+.base {
+  @apply inline-flex items-center justify-center gap-2 min-h-[40px] min-w-[48px] px-6 rounded-full text-sm font-medium tracking-wide select-none transition-all duration-200 disabled:opacity-38 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+}
+
+.filled {
+  @apply bg-primary text-on-primary hover:shadow-md hover:brightness-95 active:brightness-90 focus-visible:outline-primary;
+}
+
+.tonal {
+  @apply bg-secondary-container text-on-secondary-container hover:brightness-95 active:brightness-90 focus-visible:outline-secondary-container;
+}
+
+.outlined {
+  @apply border border-outline text-primary bg-transparent hover:bg-primary/8 active:bg-primary/12 focus-visible:outline-primary;
+}
+
+.text {
+  @apply text-primary bg-transparent px-3 hover:bg-primary/8 active:bg-primary/12 focus-visible:outline-primary;
+}
+
+.elevated {
+  @apply bg-surface-container-low text-primary shadow-sm hover:shadow-md hover:bg-surface-container active:bg-surface-container focus-visible:outline-primary;
+}
