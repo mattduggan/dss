@@ -107,8 +107,8 @@ node apps/showcase/scripts/measure-bundles.ts
 
 | Tool | Version |
 |---|---|
-| Node.js | 24.14.0 (from `.nvmrc`) |
-| pnpm | 10.33.0 |
+| Node.js | 26.15.0 (from `.nvmrc`) |
+| pnpm | 12.29.0 |
 | TypeScript | 6.0.2 |
 | React | 19.2.5 |
 | Tailwind CSS | 4.2.2 |
