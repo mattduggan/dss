@@ -1,0 +1,106 @@
+[
+  {
+    "route": "/_global-error/page",
+    "allChunks": [
+      "static/chunks/1ke8mv4bh3ihf.js",
+      "static/chunks/3-9kxq58hxua_.js"
+    ],
+    "deltaChunks": [
+      "static/chunks/1ke8mv4bh3ihf.js"
+    ],
+    "jsTotalGzip": 8296,
+    "jsDeltaGzip": 224,
+    "cssGzip": 0,
+    "measuredAt": "2026-06-25T20:41:00.477Z"
+  },
+  {
+    "route": "/_not-found/page",
+    "allChunks": [
+      "static/chunks/3-9kxq58hxua_.js",
+      "static/chunks/3pbn0vd-llq72.js"
+    ],
+    "deltaChunks": [],
+    "jsTotalGzip": 10565,
+    "jsDeltaGzip": 0,
+    "cssGzip": 0,
+    "measuredAt": "2026-06-25T20:41:00.477Z"
+  },
+  {
+    "route": "/design-systems/[slug]/guidelines/page",
+    "allChunks": [
+      "static/chunks/3-9kxq58hxua_.js",
+      "static/chunks/3pbn0vd-llq72.js"
+    ],
+    "deltaChunks": [],
+    "jsTotalGzip": 10565,
+    "jsDeltaGzip": 0,
+    "cssGzip": 0,
+    "measuredAt": "2026-06-25T20:41:00.477Z"
+  },
+  {
+    "route": "/design-systems/[slug]/page",
+    "allChunks": [
+      "static/chunks/1s5-pp5s_508u.js",
+      "static/chunks/3-9kxq58hxua_.js",
+      "static/chunks/3pbn0vd-llq72.js"
+    ],
+    "deltaChunks": [
+      "static/chunks/1s5-pp5s_508u.js"
+    ],
+    "jsTotalGzip": 19192,
+    "jsDeltaGzip": 8627,
+    "cssGzip": 0,
+    "measuredAt": "2026-06-25T20:41:00.477Z"
+  },
+  {
+    "route": "/design-systems/page",
+    "allChunks": [
+      "static/chunks/3-9kxq58hxua_.js",
+      "static/chunks/3pbn0vd-llq72.js"
+    ],
+    "deltaChunks": [],
+    "jsTotalGzip": 10565,
+    "jsDeltaGzip": 0,
+    "cssGzip": 0,
+    "measuredAt": "2026-06-25T20:41:00.477Z"
+  },
+  {
+    "route": "/matrix/base-ui/tailwind/cached/page",
+    "allChunks": [
+      "static/chunks/1mj8y99uf7q00.js",
+      "static/chunks/3-9kxq58hxua_.js",
+      "static/chunks/3pbn0vd-llq72.js"
+    ],
+    "deltaChunks": [
+      "static/chunks/1mj8y99uf7q00.js"
+    ],
+    "jsTotalGzip": 16491,
+    "jsDeltaGzip": 5926,
+    "cssGzip": 0,
+    "measuredAt": "2026-06-25T20:41:00.477Z"
+  },
+  {
+    "route": "/matrix/baseline/page",
+    "allChunks": [
+      "static/chunks/3-9kxq58hxua_.js",
+      "static/chunks/3pbn0vd-llq72.js"
+    ],
+    "deltaChunks": [],
+    "jsTotalGzip": 10565,
+    "jsDeltaGzip": 0,
+    "cssGzip": 0,
+    "measuredAt": "2026-06-25T20:41:00.477Z"
+  },
+  {
+    "route": "/page",
+    "allChunks": [
+      "static/chunks/3-9kxq58hxua_.js",
+      "static/chunks/3pbn0vd-llq72.js"
+    ],
+    "deltaChunks": [],
+    "jsTotalGzip": 10565,
+    "jsDeltaGzip": 0,
+    "cssGzip": 0,
+    "measuredAt": "2026-06-25T20:41:00.477Z"
+  }
+]

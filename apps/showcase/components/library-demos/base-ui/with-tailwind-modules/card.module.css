@@ -1,0 +1,14 @@
+/* Modular Tailwind variant of ThemedCard + sub-components — see button.module.css for the rationale. */
+@reference "../../../../app/globals.css";
+
+.base { @apply overflow-hidden; }
+
+.elevated { @apply bg-surface-container-low shadow-md rounded-xl; }
+.filled   { @apply bg-surface-container-highest rounded-xl; }
+.outlined { @apply bg-surface border border-outline-variant rounded-xl; }
+
+.media    { @apply w-full object-cover; }
+.body     { @apply p-4; }
+.title    { @apply text-base font-semibold text-on-surface mb-1; }
+.subtitle { @apply text-sm text-on-surface-variant; }
+.actions  { @apply flex items-center gap-2 px-4 pb-4; }

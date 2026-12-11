@@ -1,8 +1,9 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  // Turbopack is used in dev via --turbopack flag on the dev script.
-  // Standard webpack build is used for production (next build).
+  // As of Next.js 16, Turbopack is the default bundler for both dev and build.
+  // To opt back to Webpack: next dev --webpack / next build --webpack
+  // No SplitChunksPlugin: every next/dynamic() call is a guaranteed chunk boundary.
   //
   // Enable the Next.js 16 Cache Components model (Partial Prerendering by default).
   // This replaces export const dynamic = "force-static" | "force-dynamic" with:

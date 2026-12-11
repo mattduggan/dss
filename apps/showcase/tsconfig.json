@@ -10,9 +10,7 @@
     "incremental": true,
     "plugins": [{ "name": "next" }],
     "paths": {
-      "#/*": ["./*"],
-      "@mattduggan/base-ui-theme": ["../../packages/theme/src/index.ts"],
-      "@mattduggan/base-ui-components": ["../../packages/components/src/index.ts"]
+      "#/*": ["./*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

@@ -1,22 +1,14 @@
-# base-ui
+# Design System Schema (working name)
 
-An exploratory pnpm workspace for styling [Base UI](https://base-ui.com/llms.txt) primitives with a Material UI v9-inspired theme using Tailwind CSS v4.
+One schema defines your design system — tokens, components, and the rules for using them — and every consumer (code, docs, AI agents, eventually Figma) is compiled from it and validated against it.
 
-## What is in the workspace
+> Early development. The schema, a Material Design 3 example, a theme generator, and a Next.js showcase exist today; the CLI, validator, and MCP server are planned.
 
-- `packages/theme`: design tokens and CSS variables that translate Material-inspired decisions into a Tailwind-friendly theme layer
-- `packages/components`: themed wrappers around selected Base UI primitives
-- `apps/lab`: a Vite-powered component glossary, a simple render benchmark, and a `json-render` catalog demo
+## What's here
 
-## Toolchain
-
-- Node `24.14.0`
-- pnpm `10.33.0`
-- React `19.2.5`
-- TypeScript `6.0.2`
-- Tailwind CSS `4.2.2`
-- Base UI `1.4.0`
-- MUI `9.0.0`
+- `packages/schema` — DSS TypeScript types, Zod validator, docs generator
+- `packages/comparison-data` — DSS source files (`material-3.dss.json`), theme generator (DSS → CSS variables / Tailwind v4 / tokens JSON), library and styling metadata
+- `apps/showcase` — Next.js 16 app: design-system pages and guidelines, Base UI reference components themed from the DSS, per-component bundle metrics
 
 ## Quick start
 
@@ -24,8 +16,13 @@ An exploratory pnpm workspace for styling [Base UI](https://base-ui.com/llms.txt
 nvm use
 corepack enable
 pnpm install
-pnpm dev
+pnpm dev --filter=@mattduggan/showcase
 ```
 
-Then open the Vite lab app shown in the terminal.
+```bash
+pnpm typecheck && pnpm test && pnpm build
+```
 
+## Toolchain
+
+Node 26.15.0 · pnpm 12.29.0 · TypeScript 6.0.2 · React 19.2.5 · Next.js 16 · Tailwind CSS 4.2.2 · Base UI 1.4.0
