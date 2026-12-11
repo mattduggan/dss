@@ -11,12 +11,10 @@
     "dev": "turbo run dev --parallel",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
-    "test": "turbo run test",
-    "bench": "pnpm --filter @mattduggan/base-ui-lab run build"
+    "test": "turbo run test"
   },
   "devDependencies": {
     "turbo": "2.9.6",
     "typescript": "6.0.2"
   }
 }
-
