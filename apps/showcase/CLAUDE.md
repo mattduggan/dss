@@ -2,95 +2,61 @@
 
 ## Rendering Model (`cacheComponents: true`)
 
-This app uses Next.js 16 Cache Components (PPR by default). The old `export const dynamic` is NOT used.
+Next.js 16 Cache Components (PPR by default). Do NOT write `export const dynamic = "force-static" | "force-dynamic"`.
 
-| Mode | Directive | Route segment |
-|---|---|---|
-| **Cached** | `'use cache'` on component/page | `/matrix/[lib]/[styling]/cached` |
-| **Streaming** | `<Suspense>` without `use cache` | `/matrix/[lib]/[styling]/streaming` |
-| **Client** | `"use client"` at file top | `/matrix/[lib]/[styling]/client` |
+| Mode | How |
+|---|---|
+| Cached | `'use cache'` on the component/page |
+| Streaming | `<Suspense>` around an async component, no `use cache` |
+| Client | `"use client"` at file top |
 
-Do NOT write `export const dynamic = "force-static"` or `"force-dynamic"` — removed in this model.
-
-## Path Alias
-
-Use `#/` for all internal imports (configured in `package.json` → `imports` and `tsconfig.json` → `paths`):
-
-```typescript
-import { Nav } from "#/components/nav/nav.tsx"
-import { LIBRARIES } from "@mattduggan/comparison-data"
-```
-
-Do NOT use `@/` or `../../..` chains.
-
-## Route Structure
+## Routes (as built)
 
 ```
 app/
-  layout.tsx              Root layout — Nav + globals.css only. NO library imports here.
-  page.tsx                Landing page (RSC, auto-cached)
-  matrix/
-    page.tsx              Pairing grid (8×6 matrix)
-    _baseline/page.tsx    Shell-only baseline route (no library, no styling)
-    [library]/[styling]/
-      page.tsx            Redirects → /cached
-      cached/page.tsx     'use cache' on demo component
-      streaming/page.tsx  <Suspense> wrapper, no cache
-      client/page.tsx     "use client" demo component
-  patterns/
-    [pattern]/[library]/[styling]/
-      cached/page.tsx
-      streaming/page.tsx
-      client/page.tsx
-  compare/
-    performance/page.tsx
-    rendering/page.tsx
-    design-systems/page.tsx
-    components/page.tsx
-  design-systems/
-    page.tsx
-    [slug]/
-      page.tsx
-      guidelines/page.tsx
-  playground/page.tsx
-  schema/[library]/[styling]/page.tsx
-  claude/page.tsx
-  api/chat/route.ts
+  layout.tsx                          Nav + globals.css + <DssThemeStyle slug="material-3">. NO component-library imports.
+  page.tsx                            Landing page
+  design-systems/page.tsx             Design system index
+  design-systems/[slug]/page.tsx      Tokens + component gallery (utility ↔ modular toggle, metrics)
+  design-systems/[slug]/guidelines/   Patterns, anti-patterns, decision rules
+  matrix/baseline/page.tsx            Measurement reference — must import zero library code
+  matrix/base-ui/tailwind/cached/     Isolated Base UI Button, cached mode
 ```
 
-## Library Demo Convention
+## Components
 
-Each library implementation lives at:
 ```
-components/library-demos/[library]/with-[styling].tsx
+components/
+  library-demos/base-ui/with-tailwind/          Base UI + Tailwind utilities, one file per component
+  library-demos/base-ui/with-tailwind-modules/  Same components via CSS Modules + Tailwind @apply/@reference
+  library-demos/base-ui/with-tailwind.tsx       Re-export barrel (prefer per-component imports)
+  design-system-gallery/                        Lazy per-section chunks (*-section.tsx / *-section.modular.tsx)
+  component-metrics.tsx                         Profiler + resource timing + build-time delta panel
+  dss-theme-style.tsx                           Injects DSS CSS variables via <style precedence>
+lib/
+  turbopack-chunks.ts                           Resolves real chunk URLs vs. Turbopack chunk-list bootstraps
+  bundle-metrics.generated.json                 Output of scripts/measure-bundles.ts
 ```
 
-All 10 components must be exported from one file per pairing:
-- `ThemedButton`, `ThemedInput`, `ThemedCheckbox`, `ThemedRadio`, `ThemedSwitch`
-- `ThemedSelect`, `ThemedDialog`, `ThemedPopover`, `ThemedTabs`, `ThemedCard`
+## Import Discipline (required for accurate metrics)
 
-Import via `next/dynamic` in combination pages for chunk isolation:
+- `app/layout.tsx` imports zero component-library code.
+- `matrix/baseline` imports zero component-library code.
+- Each measured route/section imports only the component file it measures (per-component paths, not the barrel).
+
+## Path Alias
+
+Use `#/` for internal imports; packages by name:
+
 ```typescript
-const Demo = dynamic(() => import("#/components/library-demos/base-ui/with-tailwind.tsx"))
+import { ThemedButton } from "#/components/library-demos/base-ui/with-tailwind/button.tsx"
+import { LIBRARIES } from "@mattduggan/comparison-data"
 ```
 
-## Import Discipline (critical for accurate metrics)
+## Design Tokens
 
-- `app/layout.tsx` must import ZERO component library code
-- Each `/matrix/.../page.tsx` imports ONLY its own `with-[styling].tsx`
-- Never import from another library's demo file
+`DssThemeStyle` emits `--palette-*`, `--shape-*`, `--layout-*` etc. from the DSS; the `@theme` bridge in `app/globals.css` maps them to Tailwind utilities (`bg-primary` → `--color-primary` → `--palette-primary`). Components use tokens only — never hardcoded colors. Dark mode: `data-theme="dark"` on `<html>`.
 
-## Adding a New Library+Styling Pairing
+## Metrics
 
-1. Create `components/library-demos/[library]/with-[styling].tsx`
-2. Write `packages/registries/adapters/[library]-[styling].adapter.ts`
-3. Run registry generator: `pnpm --filter=@mattduggan/schema run generate`
-4. Add combination pages under `app/matrix/[library]/[styling]/`
-5. Update `packages/comparison-data/src/pairings.ts` with the new pairing entry
-6. Run `scripts/measure-bundles.ts` after build to populate perf data
-
-## Design Token Conventions
-
-CSS custom properties from `dist/themes/[slug]/vars.css` are the bridge between design systems and component implementations. All components use `var(--color-primary)`, `var(--color-surface)`, etc. — never hardcoded colors.
-
-The `?theme=` URL param switches the active design system at runtime (client-side CSS var swap on `:root`).
+Build-time deltas come from `pnpm build` then `pnpm measure:bundles` (writes `lib/bundle-metrics.generated.json`). Values shown in pages are still hand-copied from that output — automating this is Lab-milestone work.
