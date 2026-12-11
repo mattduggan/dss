@@ -4,8 +4,6 @@
 
 A Next.js 16 monorepo that compares 8 React component libraries × 6 styling solutions × 9 design systems × 3 rendering modes. The **Design System Schema (DSS)** is the source of truth — it drives CSS theme generation (Style Dictionary), json-render component registries, Claude MCP tool definitions, and documentation from a single `.dss.json` file per design system.
 
-See the full architecture plan: `.claude/plans/the-repo-in-this-gentle-petal.md`
-
 ---
 
 ## Monorepo Structure
@@ -38,29 +36,9 @@ import { ThemedButton } from "#/components/library-demos/base-ui/with-tailwind"
 
 Configured in each package's `package.json` (`imports` field) and `tsconfig.json` (`paths`). Do NOT use `@/` or relative `../../../` chains.
 
-### Next.js Rules (read `node_modules/next/dist/docs/` before any API usage)
+### Next.js 16
 
-**`cacheComponents: true` is enabled** — this activates the Next.js 16 PPR model. The old `export const dynamic` route-segment config is NOT used.
-
-- Route segments default to RSC (React Server Components). Add `"use client"` only for browser APIs or interactivity.
-- Rendering mode per component (not per route — PPR is component-granular):
-  - **Cached** (prerendered): `'use cache'` directive on the async component or page
-  - **Streaming** (per-request): `<Suspense>` wrapper around async component with no `use cache`
-  - **Client** (hydrated): `"use client"` directive at top of file
-- `next/dynamic` is used for **import isolation** (lazy-loading library-demo imports so they land in separate chunks for clean delta measurement) — NOT for changing rendering modes.
-- Do NOT use `export const dynamic = "force-static" | "force-dynamic"` — removed when `cacheComponents: true`.
-
-### Turbopack vs. Webpack
-
-- `next dev` uses Turbopack by default (fast HMR)
-- `next build` uses webpack by default; pass `--turbo` to opt into Turbopack
-- `@next/bundle-analyzer` is webpack-only — do NOT use it. Bundle metrics come from `.next/build-manifest.json` + `zlib.gzip()` file sizes.
-
-### Import Discipline (for correct performance measurement)
-
-- Root layout (`apps/showcase/app/layout.tsx`) must import **zero** component library code — only app shell (nav, global CSS reset, web-vitals reporter)
-- Each `/matrix/[library]/[styling]/[mode]/page.tsx` imports only its own `library-demos/[library]/with-[styling].tsx` via `next/dynamic`
-- Never import from another library's demo file within a combination page
+Rendering modes (`cacheComponents`/PPR), Turbopack constraints, and the docs-first rule are in the `nextjs-16` skill. Showcase route structure and import discipline are in `apps/showcase/CLAUDE.md`, which loads when you touch that app.
 
 ### DSS Source of Truth
 
@@ -94,12 +72,6 @@ pnpm --filter=showcase exec playwright test   # E2E tests
 # Bundle analysis (Sprint S5+)
 node apps/showcase/scripts/measure-bundles.ts
 ```
-
----
-
-## Docs-First Rule for Next.js APIs
-
-**Before writing any Next.js config, route, or API call** — read `node_modules/next/dist/docs/` in the showcase app after install. Training data is outdated; the local docs are the source of truth.
 
 ---
 
