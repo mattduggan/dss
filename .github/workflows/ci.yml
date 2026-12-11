@@ -54,8 +54,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Unit tests (Vitest)
-        run: pnpm test --if-present
-        # --if-present: no-ops until tests are wired up in Sprint 2+
+        run: pnpm test
 
       - name: Install Playwright browsers
         run: pnpm dlx playwright install --with-deps chromium
